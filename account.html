@@ -308,7 +308,7 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 
     <div class="whobox" data-gs-auth hidden>
       <span>Signed in as <strong data-gs-who></strong></span>
-      <span><a class="btn btn-ghost" href="index.html#admissions">Send an application</a> <a href="#" data-gs-out style="margin-left:16px;color:var(--moss)">Sign out</a></span>
+      <span><a class="btn btn-primary" data-gs-portal href="#" hidden>Open my portal</a> <a class="btn btn-ghost" href="index.html#admissions">Send an application</a> <a href="#" data-gs-out style="margin-left:16px;color:var(--moss)">Sign out</a></span>
     </div>
 
     <div class="grid g2" data-gs-guest>
@@ -667,8 +667,8 @@ window.GS_CONFIG = {
           return;
         }
         form.reset();
-        say(st, "Signed in.", "ok");
-        refresh();
+        say(st, "Signed in. Opening your portal…", "ok");
+        portalUrl(res.data.user).then(function (u) { if (u) location.href = u; else refresh(); });
       });
     });
   });
@@ -688,7 +688,21 @@ window.GS_CONFIG = {
     qsa("[data-gs-auth]").forEach(function (el) { el.hidden = !user; });
     qsa("[data-gs-guest]").forEach(function (el) { el.hidden = !!user; });
     qsa("[data-gs-who]").forEach(function (el) { el.textContent = user ? (user.email || "") : ""; });
-    if (user) loadMine(); else clearMine();
+    if (user) { loadMine(); paintPortal(user); } else clearMine();
+  }
+
+  var PORTALS = { admin: "portal-admin.html", teacher: "portal-teacher.html", student: "portal-student.html" };
+  function portalUrl(user) {
+    if (!user || !client) return Promise.resolve(null);
+    return client.from("profiles").select("role").eq("id", user.id).maybeSingle().then(function (r) {
+      var role = r && r.data && r.data.role;
+      return PORTALS[role] || null;
+    }, function () { return null; });
+  }
+  function paintPortal(user) {
+    portalUrl(user).then(function (u) {
+      qsa("[data-gs-portal]").forEach(function (el) { if (u) { el.href = u; el.hidden = false; } else { el.hidden = true; } });
+    });
   }
 
   function clearMine() {
