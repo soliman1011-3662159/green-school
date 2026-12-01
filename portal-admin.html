@@ -361,8 +361,8 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 
       <div class="portal-card" style="margin-bottom:26px">
         <h3>Classes</h3>
-        <div class="sub">Who teaches what, and how many students are in each class.</div>
-        <table><tr><th>Class</th><th>Grade</th><th>Subject</th><th>Teacher</th><th>Students</th></tr><tbody id="classes-body"></tbody></table>
+        <div class="sub">Change the teacher or grade from the dropdowns, rename a class, or delete it.</div>
+        <table><tr><th>Class</th><th>Grade</th><th>Subject</th><th>Teacher</th><th>Students</th><th></th></tr><tbody id="classes-body"></tbody></table>
       </div>
 
       <div class="portal-card" style="margin-bottom:26px">
@@ -650,8 +650,8 @@ window.GS_CONFIG = {
           return;
         }
         form.reset();
-        say(st, "Signed in.", "ok");
-        refresh();
+        say(st, "Signed in. Opening your portal…", "ok");
+        portalUrl(res.data.user).then(function (u) { if (u) location.href = u; else refresh(); });
       });
     });
   });
@@ -671,7 +671,21 @@ window.GS_CONFIG = {
     qsa("[data-gs-auth]").forEach(function (el) { el.hidden = !user; });
     qsa("[data-gs-guest]").forEach(function (el) { el.hidden = !!user; });
     qsa("[data-gs-who]").forEach(function (el) { el.textContent = user ? (user.email || "") : ""; });
-    if (user) loadMine(); else clearMine();
+    if (user) { loadMine(); paintPortal(user); } else clearMine();
+  }
+
+  var PORTALS = { admin: "portal-admin.html", teacher: "portal-teacher.html", student: "portal-student.html" };
+  function portalUrl(user) {
+    if (!user || !client) return Promise.resolve(null);
+    return client.from("profiles").select("role").eq("id", user.id).maybeSingle().then(function (r) {
+      var role = r && r.data && r.data.role;
+      return PORTALS[role] || null;
+    }, function () { return null; });
+  }
+  function paintPortal(user) {
+    portalUrl(user).then(function (u) {
+      qsa("[data-gs-portal]").forEach(function (el) { if (u) { el.href = u; el.hidden = false; } else { el.hidden = true; } });
+    });
   }
 
   function clearMine() {
@@ -811,7 +825,7 @@ window.GS_CONFIG = {
     S.user = (s.data && s.data.session) ? s.data.session.user : null;
     if (!S.user) { gate("signed-out"); return; }
 
-    var r = await client.from("profiles").select("id,email,full_name,role,status,grade,date_of_birth").eq("id", S.user.id).single();
+    var r = await client.from("profiles").select("id,email,full_name,role,status,grade,date_of_birth,student_no").eq("id", S.user.id).single();
     S.me = r.data || { id: S.user.id, email: S.user.email, role: "parent" };
 
     if (PORTAL && S.me.role !== PORTAL && S.me.role !== "admin") { gate("wrong-role"); return; }
@@ -834,7 +848,7 @@ window.GS_CONFIG = {
   /* ----------------------------------------------------------------- admin */
   async function loadAdmin() {
     var res = await Promise.all([
-      client.from("profiles").select("id,email,full_name,role,status,grade,date_of_birth,created_at").order("created_at", { ascending: false }),
+      client.from("profiles").select("id,email,full_name,role,status,grade,date_of_birth,student_no,created_at").order("created_at", { ascending: false }),
       client.from("applications").select("*").order("created_at", { ascending: false }),
       client.from("contact_messages").select("*").order("created_at", { ascending: false }),
       client.from("classes").select("*").order("created_at", { ascending: false }),
@@ -864,11 +878,18 @@ window.GS_CONFIG = {
     }).join("") || '<tr><td colspan="5" class="muted">No accounts yet.</td></tr>';
 
     /* classes */
+    var tOpts = profiles.filter(function (p) { return p.role === "teacher" || p.role === "admin"; });
     $("#classes-body").innerHTML = S.classes.map(function (c) {
       var n = S.enrollments.filter(function (e) { return e.class_id === c.id; }).length;
-      return "<tr><td><strong>" + esc(c.name) + "</strong></td><td>" + (c.grade ? "Grade " + esc(c.grade) : "—") + "</td><td>" + esc(c.subject || "—") + "</td><td>" +
-        esc(c.teacher_id ? nameOf(c.teacher_id) : "unassigned") + "</td><td>" + plural(n, "student") + "</td></tr>";
-    }).join("") || '<tr><td colspan="5" class="muted">No classes yet.</td></tr>';
+      var tsel = '<select data-class-teacher="' + esc(c.id) + '"><option value="">unassigned</option>' + tOpts.map(function (p) {
+        return '<option value="' + esc(p.id) + '"' + (p.id === c.teacher_id ? " selected" : "") + ">" + esc(p.full_name || p.email) + "</option>";
+      }).join("") + "</select>";
+      var gsel = '<select data-class-grade="' + esc(c.id) + '"><option value="">No grade</option>';
+      for (var g = 1; g <= 12; g++) gsel += '<option value="' + g + '"' + (c.grade === g ? " selected" : "") + ">Grade " + g + "</option>";
+      gsel += "</select>";
+      return "<tr><td><strong>" + esc(c.name) + "</strong></td><td>" + gsel + "</td><td>" + esc(c.subject || "—") + "</td><td>" +
+        tsel + "</td><td>" + plural(n, "student") + '</td><td style="white-space:nowrap"><button class="btn btn-ghost" type="button" data-class-rename="' + esc(c.id) + '">Rename</button> <button class="btn btn-ghost" type="button" data-class-delete="' + esc(c.id) + '">Delete</button></td></tr>';
+    }).join("") || '<tr><td colspan="6" class="muted">No classes yet.</td></tr>';
 
     /* selects */
     var teachers = profiles.filter(function (p) { return p.role === "teacher" || p.role === "admin"; });
@@ -915,6 +936,45 @@ window.GS_CONFIG = {
         });
       });
     }
+
+    $("#classes-body").addEventListener("change", async function (e) {
+      var t = e.target.closest("[data-class-teacher]"), g = e.target.closest("[data-class-grade]");
+      if (t) {
+        var r1 = await client.from("classes").update({ teacher_id: t.value || null }).eq("id", t.getAttribute("data-class-teacher"));
+        if (r1.error) alert("Could not change the teacher: " + r1.error.message);
+        loadAdmin();
+      } else if (g) {
+        var cid = g.getAttribute("data-class-grade"), gv = g.value ? Number(g.value) : null;
+        var r2 = await client.from("classes").update({ grade: gv }).eq("id", cid);
+        if (r2.error) { alert("Could not change the grade: " + r2.error.message); return; }
+        if (gv) {
+          var have = {};
+          S.enrollments.forEach(function (en) { if (en.class_id === cid) have[en.student_id] = 1; });
+          var add = Object.keys(S.profiles).map(function (k) { return S.profiles[k]; })
+            .filter(function (p) { return p.role === "student" && p.grade === gv && !have[p.id]; })
+            .map(function (p) { return { class_id: cid, student_id: p.id }; });
+          if (add.length) await client.from("enrollments").insert(add);
+        }
+        loadAdmin();
+      }
+    });
+    $("#classes-body").addEventListener("click", async function (e) {
+      var rn = e.target.closest("[data-class-rename]"), dl = e.target.closest("[data-class-delete]");
+      if (rn) {
+        var id = rn.getAttribute("data-class-rename");
+        var cur = S.classes.filter(function (c) { return c.id === id; })[0];
+        var nm = prompt("New class name:", cur ? cur.name : "");
+        if (!nm || !nm.trim()) return;
+        var r3 = await client.from("classes").update({ name: nm.trim() }).eq("id", id);
+        if (r3.error) alert("Could not rename: " + r3.error.message);
+        loadAdmin();
+      } else if (dl) {
+        if (!confirm("Delete this class? Its weeks, files, quizzes, assignments and grades will be deleted too. This cannot be undone.")) return;
+        var r4 = await client.from("classes").delete().eq("id", dl.getAttribute("data-class-delete"));
+        if (r4.error) alert("Could not delete: " + r4.error.message);
+        loadAdmin();
+      }
+    });
 
     $("#pending-body").addEventListener("click", async function (e) {
       var b = e.target.closest("[data-approve]");
