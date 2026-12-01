@@ -252,36 +252,53 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 .gate p{color:var(--muted)}
 @media(max-width:900px){.portal-grid,.stat-row{grid-template-columns:1fr}}
 
+/* account buttons in the header */
+.account-actions{display:flex;gap:10px;align-items:center;flex:none}
+.account-actions .btn{padding:10px 18px;font-size:.88rem}
+@media(max-width:1040px){
+  .account-actions{margin-left:auto}
+  .account-actions .btn{padding:9px 15px;font-size:.84rem}
+}
+
+#signup{scroll-margin-top:110px}
+
+.id-reveal{padding:4px 0 8px}
+.id-big{font-family:var(--serif);font-size:2.6rem;line-height:1.05;letter-spacing:.06em;color:var(--green);margin:6px 0 14px}
+
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="topbar"><div class="wrap">
     <span>Ashford, Vermont · Grades K–12</span>
-    <span class="topbar-right"><a href="tel:+18025550147">(802) 555-0147</a><a href="account.html">Sign in</a><a href="index.html#admissions">Apply for 2027–28</a></span>
+    <span class="topbar-right"><a href="tel:+18025550147">(802) 555-0147</a><a href="index.html#admissions">Apply for 2027–28</a></span>
   </div></div>
   <div class="wrap nav-wrap">
-    <a class="brand" href="index.html#top">
+    <a class="brand" href="index.html#home">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0f3d2e"/><path d="M20 9c6 2 9 6 9 11 0 6-4 10-9 11-5-1-9-5-9-11 0-5 3-9 9-11z" fill="#dfe9e1"/><path d="M20 13v14M20 20c2.5-1.5 4-3.5 4.5-5.5M20 24c-2.5-1-4-2.8-4.5-4.8" stroke="#0f3d2e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
       <span><strong>Green School</strong><small>Ashford, Vermont</small></span>
     </a>
-    <nav class="main"><a href="index.html#top">Home</a>
+    <nav class="main"><a href="index.html#home">Home</a>
       <a href="index.html#about">About</a>
       <a href="index.html#academics">Academics</a>
       <a href="index.html#student-life">Student Life</a>
       <a href="index.html#admissions">Admissions</a>
       <a href="index.html#parents">Parents</a>
+      <a href="index.html#calendar">Calendar</a>
       <a href="index.html#contact">Contact</a></nav>
-    <a class="btn btn-primary" href="index.html#admissions">Visit campus</a>
+    <div class="account-actions">
+      <a class="btn btn-ghost" href="account.html">Log in</a>
+      <a class="btn btn-primary" href="account.html#signup">Create account</a>
+    </div>
   </div>
 </header>
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="index.html#top">Home</a> / Account</div>
+    <div class="breadcrumb"><a href="index.html#home">Home</a> / Account</div>
     <div class="eyebrow">Your account</div>
     <h1>Sign up and watch the data save.</h1>
-    <p>Create an account with an email and a password. Applications you send while signed in are stored in the school database and listed on this page.</p>
+    <p>No email needed: type your name, choose a password, and you get a school ID to log in with. Applications you send while signed in are listed on this page.</p>
   </div>
 </section>
 
@@ -297,23 +314,46 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
     <div class="grid g2" data-gs-guest>
       <div class="form-card">
         <h3 style="margin-bottom:6px">Sign in</h3>
-        <p class="muted" style="font-size:.88rem;margin-bottom:22px">Already have an account? Use your email and password.</p>
+        <p class="muted" style="font-size:.88rem;margin-bottom:22px">Use your school ID and password. Admin accounts use their email.</p>
         <form data-gs-form="signin">
-          <div class="field"><label for="aemail">Email</label><input id="aemail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="aemail">School ID or email</label><input id="aemail" name="email" inputmode="numeric" placeholder="50001" autocomplete="username" required></div>
           <div class="field"><label for="apass">Password</label><input id="apass" name="password" type="password" autocomplete="current-password" minlength="6" required></div>
           <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Sign in</button>
           <div class="form-status" data-gs-status></div>
         </form>
       </div>
-      <div class="form-card">
+      <div class="form-card" id="signup">
         <h3 style="margin-bottom:6px">Create an account</h3>
-        <p class="muted" style="font-size:.88rem;margin-bottom:22px">A parent account takes ten seconds. The email is not verified unless you switch that on in Supabase.</p>
+        <p class="muted" style="font-size:.88rem;margin-bottom:22px">No email needed. You get a school ID number to log in with. Students get in right away; teachers wait for the admin.</p>
         <form data-gs-form="signup">
-          <div class="field"><label for="aname">Full name</label><input id="aname" name="full_name" autocomplete="name"></div>
-          <div class="field"><label for="semail">Email</label><input id="semail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="aname">Full name</label><input id="aname" name="full_name" autocomplete="name" required></div>
           <div class="field"><label for="spass">Password</label><input id="spass" name="password" type="password" autocomplete="new-password" minlength="6" required></div>
+          <div class="field"><label for="sdob">Date of birth</label><input id="sdob" name="date_of_birth" type="date" required></div>
+          <div class="field" data-grade-wrap><label for="sgrade">Grade</label>
+            <select id="sgrade" name="grade" required>
+              <option value="">Choose your grade</option>
+              <option value="1">Grade 1</option>
+              <option value="2">Grade 2</option>
+              <option value="3">Grade 3</option>
+              <option value="4">Grade 4</option>
+              <option value="5">Grade 5</option>
+              <option value="6">Grade 6</option>
+              <option value="7">Grade 7</option>
+              <option value="8">Grade 8</option>
+              <option value="9">Grade 9</option>
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+              <option value="12">Grade 12</option>
+            </select>
+          </div>
+          <div class="field"><label>Joining as</label>
+            <div style="display:flex;gap:20px;font-size:.95rem;padding-top:4px">
+              <label style="display:flex;gap:7px;align-items:center"><input type="radio" name="role" value="student" checked> Student</label>
+              <label style="display:flex;gap:7px;align-items:center"><input type="radio" name="role" value="teacher"> Teacher</label>
+            </div>
+          </div>
           <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Create account</button>
-          <p class="form-note">At least 6 characters. Do not reuse a password you use elsewhere.</p>
+          <p class="form-note">You will get a school ID number (5001, 5002, 5003...). Keep it: it is your login.</p>
           <div class="form-status" data-gs-status></div>
         </form>
       </div>
@@ -340,7 +380,7 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
       <p class="lede">Each portal checks the role on your account. An admin sees the admin page, a teacher the teacher page, a student their own page.</p>
     </div>
     <div class="grid g3">
-      <a class="card" href="portal-admin.html"><div class="eyebrow">Admin</div><h3>Run the school</h3><p>Create accounts, set roles, make classes, enrol students, read applications and messages.</p></a>
+      <a class="card" href="portal-admin.html"><div class="eyebrow">Admin</div><h3>Run the school</h3><p>Approve teachers, set roles, make classes, enrol students, read applications and messages.</p></a>
       <a class="card" href="portal-teacher.html"><div class="eyebrow">Teacher</div><h3>Teach</h3><p>Post assignments, grade submissions, publish quizzes and see the scores.</p></a>
       <a class="card" href="portal-student.html"><div class="eyebrow">Student</div><h3>Learn</h3><p>See assignments, hand them in, check grades, and take quizzes.</p></a>
     </div>
@@ -360,14 +400,14 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="index.html#top" style="margin-bottom:16px">
+        <a class="brand" href="index.html#home" style="margin-bottom:16px">
           <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#17553d"/><path d="M20 9c6 2 9 6 9 11 0 6-4 10-9 11-5-1-9-5-9-11 0-5 3-9 9-11z" fill="#dfe9e1"/><path d="M20 13v14M20 20c2.5-1.5 4-3.5 4.5-5.5M20 24c-2.5-1-4-2.8-4.5-4.8" stroke="#0f3d2e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
           <span><strong>Green School</strong><small>Ashford, Vermont</small></span>
         </a>
         <p style="max-width:34ch">An independent K–12 day school on 42 acres in the Green Mountains. Founded 1978.</p>
       </div>
       <div><h4>School</h4><ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#academics">Academics</a></li><li><a href="index.html#admissions">Admissions</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
-      <div><h4>Community</h4><ul><li><a href="index.html#calendar">Calendar</a></li><li><a href="index.html#athletics">Athletics</a></li><li><a href="index.html#arts">Arts</a></li><li><a href="index.html#about">Alumni</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="index.html#calendar">Calendar</a></li><li><a href="index.html#student-life/athletics">Athletics</a></li><li><a href="index.html#student-life/arts">Arts</a></li><li><a href="index.html#about">Alumni</a></li></ul></div>
       <div><h4>Visit</h4><ul><li>1200 Cedar Ridge Drive<br>Ashford, VT 05001</li><li><a href="tel:+18025550147">(802) 555-0147</a></li><li><a href="mailto:hello@greenschool.edu">hello@greenschool.edu</a></li></ul></div>
     </div>
     <div class="foot-bottom">
@@ -444,7 +484,7 @@ window.GS_CONFIG = {
     if (/Failed to fetch|NetworkError|Load failed|fetch failed/i.test(m)) {
       return "Could not reach the database. Check the Supabase URL and anon key in the site config, and your connection.";
     }
-    if (/Invalid login credentials/i.test(m)) return "Wrong email or password.";
+    if (/Invalid login credentials/i.test(m)) return "Wrong ID or password.";
     if (/already registered|already been registered/i.test(m)) return "This email already has an account. Sign in instead.";
     return m;
   }
@@ -518,48 +558,107 @@ window.GS_CONFIG = {
     });
   });
 
-  /* ---------- sign up ---------- */
+  /* ---------- sign-up form: grade only for students ---------- */
   qsa('[data-gs-form="signup"]').forEach(function (form) {
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
       var st = qs("[data-gs-status]", form);
       if (blocked(st)) return;
       var btn = qs('button[type="submit"]', form);
-      busy(btn, true, "Creating account…");
       var f = new FormData(form);
-      client.auth.signUp({
-        email: String(f.get("email") || "").trim(),
-        password: String(f.get("password") || ""),
-        options: { data: { full_name: String(f.get("full_name") || "").trim() } }
-      }).then(function (res) {
+      var role = String(f.get("role") || "student");
+      var pass = String(f.get("password") || "");
+      if (pass.length < 6) { say(st, "The password needs at least 6 characters.", "warn"); return; }
+
+      var payload = {
+        full_name: String(f.get("full_name") || "").trim(),
+        role: role,
+        date_of_birth: String(f.get("date_of_birth") || "") || null,
+        grade: role === "student" ? (String(f.get("grade") || "") || null) : null
+      };
+
+      busy(btn, true, "Getting your ID…");
+      var idRes = await client.rpc("next_school_id", { p_role: role });
+      if (idRes.error || !idRes.data) {
         busy(btn, false);
-        if (res.error) {
-          say(st, "Could not create the account: " + errText(res.error), "warn");
+        say(st, "Could not create an ID: " + errText(idRes.error), "warn");
+        return;
+      }
+      var schoolId = idRes.data;
+      payload.student_no = schoolId;
+
+      /* does this project still ask for an email confirmation? */
+      var settings = null;
+      try {
+        var sr = await fetch(cfg.url.replace(/\/+$/, "") + "/auth/v1/settings", { headers: { apikey: cfg.anonKey } });
+        if (sr.ok) settings = await sr.json();
+      } catch (err) { settings = null; }
+
+      if (settings && settings.mailer_autoconfirm === false) {
+        busy(btn, true, "Creating your account…");
+        var fnRes = await client.functions.invoke("student-signup", {
+          body: {
+            full_name: payload.full_name,
+            role: role,
+            date_of_birth: payload.date_of_birth,
+            grade: payload.grade,
+            password: pass
+          }
+        });
+        var fnData = fnRes.data || {};
+        if (fnRes.error || fnData.error) {
+          busy(btn, false);
+          say(st, "This project still asks for email confirmation, and ID accounts have no email. " +
+            ((fnData && fnData.error) ? fnData.error : "The student-signup function is not deployed yet.") +
+            " Ask the admin to switch off Confirm email (Authentication → Sign In / Providers → Email), or deploy the student-signup function.", "warn");
           return;
         }
-        if (res.data && res.data.session) {
-          say(st, "Account created. You are signed in.", "ok");
-          form.reset();
-          refresh();
-        } else {
-          say(st, "Account created. Check your email and confirm the address, then sign in. (You can also turn off “Confirm email” in Supabase → Authentication → Providers → Email.)", "ok");
-          form.reset();
+        var sid = fnData.school_id || schoolId;
+        var login = await client.auth.signInWithPassword({ email: sid + "@greenschool.edu", password: pass });
+        busy(btn, false);
+        if (login.error) {
+          say(st, "Your ID is " + sid + " but signing in failed: " + errText(login.error), "warn");
+          return;
         }
+        refresh();
+        revealId(form, sid, role);
+        return;
+      }
+
+      busy(btn, true, "Creating your account…");
+      var res = await client.auth.signUp({
+        email: schoolId + "@greenschool.edu",
+        password: pass,
+        options: { data: payload }
       });
+      busy(btn, false);
+      if (res.error) {
+        say(st, "Could not create the account: " + errText(res.error) + " Your ID " + schoolId + " is kept for you — press Create account again.", "warn");
+        return;
+      }
+      if (res.data && res.data.session) {
+        refresh();
+        revealId(form, schoolId, role);
+      } else {
+        say(st, "Your ID is " + schoolId + ", but this project still asks for an email confirmation, which an ID account cannot do. Ask the admin to switch off Confirm email, then sign in with the ID.", "warn");
+      }
     });
   });
 
-  /* ---------- sign in ---------- */
+  /* ---------- sign in (ID or email) ---------- */
   qsa('[data-gs-form="signin"]').forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var st = qs("[data-gs-status]", form);
       if (blocked(st)) return;
       var btn = qs('button[type="submit"]', form);
-      busy(btn, true, "Signing in…");
       var f = new FormData(form);
+      var raw = String(f.get("email") || "").trim();
+      if (!raw) { say(st, "Type your school ID or your email.", "warn"); return; }
+      var email = /^\d{4,7}$/.test(raw) ? raw + "@greenschool.edu" : raw;
+      busy(btn, true, "Signing in…");
       client.auth.signInWithPassword({
-        email: String(f.get("email") || "").trim(),
+        email: email,
         password: String(f.get("password") || "")
       }).then(function (res) {
         busy(btn, false);

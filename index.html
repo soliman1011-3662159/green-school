@@ -252,31 +252,48 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 .gate p{color:var(--muted)}
 @media(max-width:900px){.portal-grid,.stat-row{grid-template-columns:1fr}}
 
-.bundle-section{scroll-margin-top:92px}html{scroll-behavior:smooth}</style>
+/* account buttons in the header */
+.account-actions{display:flex;gap:10px;align-items:center;flex:none}
+.account-actions .btn{padding:10px 18px;font-size:.88rem}
+@media(max-width:1040px){
+  .account-actions{margin-left:auto}
+  .account-actions .btn{padding:9px 15px;font-size:.84rem}
+}
+
+#signup{scroll-margin-top:110px}
+
+.id-reveal{padding:4px 0 8px}
+.id-big{font-family:var(--serif);font-size:2.6rem;line-height:1.05;letter-spacing:.06em;color:var(--green);margin:6px 0 14px}
+
+.bundle-section[hidden]{display:none}.bundle-section{scroll-margin-top:92px}</style>
 </head>
 <body>
 <header class="site-header">
   <div class="topbar"><div class="wrap">
     <span>Ashford, Vermont · Grades K–12</span>
-    <span class="topbar-right"><a href="tel:+18025550147">(802) 555-0147</a><a href="account.html">Sign in</a><a href="#admissions">Apply for 2027–28</a></span>
+    <span class="topbar-right"><a href="tel:+18025550147">(802) 555-0147</a><a href="#admissions">Apply for 2027–28</a></span>
   </div></div>
   <div class="wrap nav-wrap">
-    <a class="brand" href="#top">
+    <a class="brand" href="#home">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0f3d2e"/><path d="M20 9c6 2 9 6 9 11 0 6-4 10-9 11-5-1-9-5-9-11 0-5 3-9 9-11z" fill="#dfe9e1"/><path d="M20 13v14M20 20c2.5-1.5 4-3.5 4.5-5.5M20 24c-2.5-1-4-2.8-4.5-4.8" stroke="#0f3d2e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
       <span><strong>Green School</strong><small>Ashford, Vermont</small></span>
     </a>
     <nav class="main">
-      <a class="active" href="#top">Home</a>
+      <a class="active" href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#academics">Academics</a>
       <a href="#student-life">Student Life</a>
       <a href="#admissions">Admissions</a>
       <a href="#parents">Parents</a>
+      <a href="#calendar">Calendar</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-primary" href="#admissions">Visit campus</a>
+    <div class="account-actions">
+      <a class="btn btn-ghost" href="account.html">Log in</a>
+      <a class="btn btn-primary" href="account.html#signup">Create account</a>
+    </div>
   </div>
-</header><div id="top" class="bundle-section">
+</header><div id="page-home" class="bundle-section" hidden>
 
 
 <section class="hero">
@@ -520,12 +537,12 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 
 
 </div>
-<div id="about" class="bundle-section">
+<div id="page-about" class="bundle-section" hidden>
 
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="#top">Home</a> / About</div>
+    <div class="breadcrumb"><a href="#home">Home</a> / About</div>
     <div class="eyebrow">About Green School</div>
     <h1>A small school with a long memory.</h1>
     <p>Founded in 1978 in a converted barn on Cedar Ridge, Green School has grown to 640 students without ever growing out of the idea that children learn best when adults know them well.</p>
@@ -661,12 +678,12 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 </section>
 
 </div>
-<div id="academics" class="bundle-section">
+<div id="page-academics" class="bundle-section" hidden>
 
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="#top">Home</a> / Academics</div>
+    <div class="breadcrumb"><a href="#home">Home</a> / Academics</div>
     <div class="eyebrow">Academics</div>
     <h1>A program that builds, year by year.</h1>
     <p>Fourteen years is a long arc. Each division hands the next a student who can read closely, write clearly, and work independently — and who is ready for more.</p>
@@ -860,12 +877,12 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 </section>
 
 </div>
-<div id="student-life" class="bundle-section">
+<div id="page-student-life" class="bundle-section" hidden>
 
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="#top">Home</a> / Student Life</div>
+    <div class="breadcrumb"><a href="#home">Home</a> / Student Life</div>
     <div class="eyebrow">Student life</div>
     <h1>School is more than the transcript.</h1>
     <p>Eighteen varsity teams, three theater productions a year, thirty clubs, and a schedule that ends at 3:15 so there is still time for everything else.</p>
@@ -988,12 +1005,12 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 </section>
 
 </div>
-<div id="admissions" class="bundle-section">
+<div id="page-admissions" class="bundle-section" hidden>
 
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="#top">Home</a> / Admissions</div>
+    <div class="breadcrumb"><a href="#home">Home</a> / Admissions</div>
     <div class="eyebrow">Admissions 2027–28</div>
     <h1>Applying to Green School.</h1>
     <p>We admit students, not scores. Applications open September 1 and are reviewed in the order they are completed, with decisions released in early March.</p>
@@ -1037,7 +1054,7 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
         <tr><td><strong>Upper School</strong> (9–12)</td><td>$23,600</td></tr>
       </table>
       <p class="muted" style="font-size:.88rem;margin-top:16px">Tuition covers books, technology, and most activities. About 28% of families receive need-based aid; the average award is $9,100. Bus service and lunch are billed separately.</p>
-      <p style="margin-top:18px"><a class="btn btn-ghost" href="#apply">Start an application</a></p>
+      <p style="margin-top:18px"><a class="btn btn-ghost" href="#admissions/apply">Start an application</a></p>
     </div>
   </div>
 </section>
@@ -1094,12 +1111,12 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 
 
 </div>
-<div id="parents" class="bundle-section">
+<div id="page-parents" class="bundle-section" hidden>
 
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="#top">Home</a> / Parents</div>
+    <div class="breadcrumb"><a href="#home">Home</a> / Parents</div>
     <div class="eyebrow">Parents &amp; families</div>
     <h1>Everything families need, in one place.</h1>
     <p>Portal access, handbooks, bus routes, lunch accounts, and the people to call when something goes wrong. If you cannot find it here, the main office will answer.</p>
@@ -1184,12 +1201,12 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 
 
 </div>
-<div id="calendar" class="bundle-section">
+<div id="page-calendar" class="bundle-section" hidden>
 
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="#top">Home</a> / Calendar</div>
+    <div class="breadcrumb"><a href="#home">Home</a> / Calendar</div>
     <div class="eyebrow">2026–27 school year</div>
     <h1>The year, at a glance.</h1>
     <p>Two semesters, four quarters, and a six-day class rotation. Term dates are set two years ahead so families can plan.</p>
@@ -1265,12 +1282,12 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 </section>
 
 </div>
-<div id="contact" class="bundle-section">
+<div id="page-contact" class="bundle-section" hidden>
 
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="#top">Home</a> / Contact</div>
+    <div class="breadcrumb"><a href="#home">Home</a> / Contact</div>
     <div class="eyebrow">Contact</div>
     <h1>Come by, call, or write.</h1>
     <p>The main office is open Monday to Friday, 7:45 a.m. to 4:30 p.m. during the school year. Tours run at 9:00 a.m. and 1:00 p.m.</p>
@@ -1369,14 +1386,14 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="#top" style="margin-bottom:16px">
+        <a class="brand" href="#home" style="margin-bottom:16px">
           <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#17553d"/><path d="M20 9c6 2 9 6 9 11 0 6-4 10-9 11-5-1-9-5-9-11 0-5 3-9 9-11z" fill="#dfe9e1"/><path d="M20 13v14M20 20c2.5-1.5 4-3.5 4.5-5.5M20 24c-2.5-1-4-2.8-4.5-4.8" stroke="#0f3d2e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
           <span><strong>Green School</strong><small>Ashford, Vermont</small></span>
         </a>
         <p style="max-width:34ch">An independent K–12 day school on 42 acres in the Green Mountains. Founded 1978.</p>
       </div>
       <div><h4>School</h4><ul><li><a href="#about">About us</a></li><li><a href="#academics">Academics</a></li><li><a href="#admissions">Admissions</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h4>Community</h4><ul><li><a href="#calendar">Calendar</a></li><li><a href="#athletics">Athletics</a></li><li><a href="#arts">Arts</a></li><li><a href="#about">Alumni</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="#calendar">Calendar</a></li><li><a href="#student-life/athletics">Athletics</a></li><li><a href="#student-life/arts">Arts</a></li><li><a href="#about">Alumni</a></li></ul></div>
       <div><h4>Visit</h4><ul><li>1200 Cedar Ridge Drive<br>Ashford, VT 05001</li><li><a href="tel:+18025550147">(802) 555-0147</a></li><li><a href="mailto:hello@greenschool.edu">hello@greenschool.edu</a></li></ul></div>
     </div>
     <div class="foot-bottom">
@@ -1453,7 +1470,7 @@ window.GS_CONFIG = {
     if (/Failed to fetch|NetworkError|Load failed|fetch failed/i.test(m)) {
       return "Could not reach the database. Check the Supabase URL and anon key in the site config, and your connection.";
     }
-    if (/Invalid login credentials/i.test(m)) return "Wrong email or password.";
+    if (/Invalid login credentials/i.test(m)) return "Wrong ID or password.";
     if (/already registered|already been registered/i.test(m)) return "This email already has an account. Sign in instead.";
     return m;
   }
@@ -1527,48 +1544,107 @@ window.GS_CONFIG = {
     });
   });
 
-  /* ---------- sign up ---------- */
+  /* ---------- sign-up form: grade only for students ---------- */
   qsa('[data-gs-form="signup"]').forEach(function (form) {
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
       var st = qs("[data-gs-status]", form);
       if (blocked(st)) return;
       var btn = qs('button[type="submit"]', form);
-      busy(btn, true, "Creating account…");
       var f = new FormData(form);
-      client.auth.signUp({
-        email: String(f.get("email") || "").trim(),
-        password: String(f.get("password") || ""),
-        options: { data: { full_name: String(f.get("full_name") || "").trim() } }
-      }).then(function (res) {
+      var role = String(f.get("role") || "student");
+      var pass = String(f.get("password") || "");
+      if (pass.length < 6) { say(st, "The password needs at least 6 characters.", "warn"); return; }
+
+      var payload = {
+        full_name: String(f.get("full_name") || "").trim(),
+        role: role,
+        date_of_birth: String(f.get("date_of_birth") || "") || null,
+        grade: role === "student" ? (String(f.get("grade") || "") || null) : null
+      };
+
+      busy(btn, true, "Getting your ID…");
+      var idRes = await client.rpc("next_school_id", { p_role: role });
+      if (idRes.error || !idRes.data) {
         busy(btn, false);
-        if (res.error) {
-          say(st, "Could not create the account: " + errText(res.error), "warn");
+        say(st, "Could not create an ID: " + errText(idRes.error), "warn");
+        return;
+      }
+      var schoolId = idRes.data;
+      payload.student_no = schoolId;
+
+      /* does this project still ask for an email confirmation? */
+      var settings = null;
+      try {
+        var sr = await fetch(cfg.url.replace(/\/+$/, "") + "/auth/v1/settings", { headers: { apikey: cfg.anonKey } });
+        if (sr.ok) settings = await sr.json();
+      } catch (err) { settings = null; }
+
+      if (settings && settings.mailer_autoconfirm === false) {
+        busy(btn, true, "Creating your account…");
+        var fnRes = await client.functions.invoke("student-signup", {
+          body: {
+            full_name: payload.full_name,
+            role: role,
+            date_of_birth: payload.date_of_birth,
+            grade: payload.grade,
+            password: pass
+          }
+        });
+        var fnData = fnRes.data || {};
+        if (fnRes.error || fnData.error) {
+          busy(btn, false);
+          say(st, "This project still asks for email confirmation, and ID accounts have no email. " +
+            ((fnData && fnData.error) ? fnData.error : "The student-signup function is not deployed yet.") +
+            " Ask the admin to switch off Confirm email (Authentication → Sign In / Providers → Email), or deploy the student-signup function.", "warn");
           return;
         }
-        if (res.data && res.data.session) {
-          say(st, "Account created. You are signed in.", "ok");
-          form.reset();
-          refresh();
-        } else {
-          say(st, "Account created. Check your email and confirm the address, then sign in. (You can also turn off “Confirm email” in Supabase → Authentication → Providers → Email.)", "ok");
-          form.reset();
+        var sid = fnData.school_id || schoolId;
+        var login = await client.auth.signInWithPassword({ email: sid + "@greenschool.edu", password: pass });
+        busy(btn, false);
+        if (login.error) {
+          say(st, "Your ID is " + sid + " but signing in failed: " + errText(login.error), "warn");
+          return;
         }
+        refresh();
+        revealId(form, sid, role);
+        return;
+      }
+
+      busy(btn, true, "Creating your account…");
+      var res = await client.auth.signUp({
+        email: schoolId + "@greenschool.edu",
+        password: pass,
+        options: { data: payload }
       });
+      busy(btn, false);
+      if (res.error) {
+        say(st, "Could not create the account: " + errText(res.error) + " Your ID " + schoolId + " is kept for you — press Create account again.", "warn");
+        return;
+      }
+      if (res.data && res.data.session) {
+        refresh();
+        revealId(form, schoolId, role);
+      } else {
+        say(st, "Your ID is " + schoolId + ", but this project still asks for an email confirmation, which an ID account cannot do. Ask the admin to switch off Confirm email, then sign in with the ID.", "warn");
+      }
     });
   });
 
-  /* ---------- sign in ---------- */
+  /* ---------- sign in (ID or email) ---------- */
   qsa('[data-gs-form="signin"]').forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var st = qs("[data-gs-status]", form);
       if (blocked(st)) return;
       var btn = qs('button[type="submit"]', form);
-      busy(btn, true, "Signing in…");
       var f = new FormData(form);
+      var raw = String(f.get("email") || "").trim();
+      if (!raw) { say(st, "Type your school ID or your email.", "warn"); return; }
+      var email = /^\d{4,7}$/.test(raw) ? raw + "@greenschool.edu" : raw;
+      busy(btn, true, "Signing in…");
       client.auth.signInWithPassword({
-        email: String(f.get("email") || "").trim(),
+        email: email,
         password: String(f.get("password") || "")
       }).then(function (res) {
         busy(btn, false);
@@ -1652,5 +1728,26 @@ window.GS_CONFIG = {
 })();
 
 </script>
-</body>
+<script>
+(function(){
+var PAGES=['home','about','academics','student-life','admissions','parents','calendar','contact'];
+var TITLES={home:'Home',about:'About',academics:'Academics','student-life':'Student Life',admissions:'Admissions',parents:'Parents',calendar:'Calendar',contact:'Contact'};
+function route(first){
+  var h=decodeURIComponent((location.hash||'').replace(/^#/,''));
+  var parts=h.split('/'), page=parts[0]||'home', sub=parts[1]||'';
+  if(PAGES.indexOf(page)<0){page='home';}
+  PAGES.forEach(function(p){var el=document.getElementById('page-'+p); if(el) el.hidden=(p!==page);});
+  document.querySelectorAll('nav.main a, .nav a, header nav a').forEach(function(a){
+    var t=(a.getAttribute('href')||'');
+    if(/^#[\w-]+$/.test(t)&&!a.classList.contains('btn')){a.classList.toggle('active', t==='#'+page);}
+  });
+  document.title=(page==='home'?'':TITLES[page]+' | ')+'Green School';
+  var target=sub?document.getElementById(sub):null;
+  if(target){target.scrollIntoView();}else{window.scrollTo(0,0);}
+}
+window.addEventListener('hashchange',route);
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+route(true);
+})();
+</script></body>
 </html>

@@ -252,33 +252,50 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
 .gate p{color:var(--muted)}
 @media(max-width:900px){.portal-grid,.stat-row{grid-template-columns:1fr}}
 
+/* account buttons in the header */
+.account-actions{display:flex;gap:10px;align-items:center;flex:none}
+.account-actions .btn{padding:10px 18px;font-size:.88rem}
+@media(max-width:1040px){
+  .account-actions{margin-left:auto}
+  .account-actions .btn{padding:9px 15px;font-size:.84rem}
+}
+
+#signup{scroll-margin-top:110px}
+
+.id-reveal{padding:4px 0 8px}
+.id-big{font-family:var(--serif);font-size:2.6rem;line-height:1.05;letter-spacing:.06em;color:var(--green);margin:6px 0 14px}
+
 </style>
 </head>
 <body data-portal="student">
 <header class="site-header">
   <div class="topbar"><div class="wrap">
     <span>Ashford, Vermont · Grades K–12</span>
-    <span class="topbar-right"><a href="tel:+18025550147">(802) 555-0147</a><a href="account.html">Sign in</a><a href="index.html#admissions">Apply for 2027–28</a></span>
+    <span class="topbar-right"><a href="tel:+18025550147">(802) 555-0147</a><a href="index.html#admissions">Apply for 2027–28</a></span>
   </div></div>
   <div class="wrap nav-wrap">
-    <a class="brand" href="index.html#top">
+    <a class="brand" href="index.html#home">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0f3d2e"/><path d="M20 9c6 2 9 6 9 11 0 6-4 10-9 11-5-1-9-5-9-11 0-5 3-9 9-11z" fill="#dfe9e1"/><path d="M20 13v14M20 20c2.5-1.5 4-3.5 4.5-5.5M20 24c-2.5-1-4-2.8-4.5-4.8" stroke="#0f3d2e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
       <span><strong>Green School</strong><small>Ashford, Vermont</small></span>
     </a>
-    <nav class="main"><a href="index.html#top">Home</a>
+    <nav class="main"><a href="index.html#home">Home</a>
       <a href="index.html#about">About</a>
       <a href="index.html#academics">Academics</a>
       <a href="index.html#student-life">Student Life</a>
       <a href="index.html#admissions">Admissions</a>
       <a href="index.html#parents">Parents</a>
+      <a href="index.html#calendar">Calendar</a>
       <a href="index.html#contact">Contact</a></nav>
-    <a class="btn btn-primary" href="index.html#admissions">Visit campus</a>
+    <div class="account-actions">
+      <a class="btn btn-ghost" href="account.html">Log in</a>
+      <a class="btn btn-primary" href="account.html#signup">Create account</a>
+    </div>
   </div>
 </header>
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="breadcrumb"><a href="index.html#top">Home</a> / Student</div>
+    <div class="breadcrumb"><a href="index.html#home">Home</a> / Student</div>
     <div class="eyebrow">Student portal</div>
     <h1>Your work, in one place.</h1>
     <p>Your classes, the assignments you have to hand in, your grades, and the quizzes your teachers publish.</p>
@@ -294,6 +311,8 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
           <span><a href="account.html">Account</a> · <a href="#" id="out">Sign out</a></span>
         </div>
       </div>
+
+      <p id="s-id" style="margin:0 0 26px"></p>
 
       <h2 style="margin-bottom:16px">My classes</h2>
       <div class="grid g3" id="s-classes" style="margin-bottom:40px"></div>
@@ -318,14 +337,14 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="index.html#top" style="margin-bottom:16px">
+        <a class="brand" href="index.html#home" style="margin-bottom:16px">
           <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#17553d"/><path d="M20 9c6 2 9 6 9 11 0 6-4 10-9 11-5-1-9-5-9-11 0-5 3-9 9-11z" fill="#dfe9e1"/><path d="M20 13v14M20 20c2.5-1.5 4-3.5 4.5-5.5M20 24c-2.5-1-4-2.8-4.5-4.8" stroke="#0f3d2e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
           <span><strong>Green School</strong><small>Ashford, Vermont</small></span>
         </a>
         <p style="max-width:34ch">An independent K–12 day school on 42 acres in the Green Mountains. Founded 1978.</p>
       </div>
       <div><h4>School</h4><ul><li><a href="index.html#about">About us</a></li><li><a href="index.html#academics">Academics</a></li><li><a href="index.html#admissions">Admissions</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
-      <div><h4>Community</h4><ul><li><a href="index.html#calendar">Calendar</a></li><li><a href="index.html#athletics">Athletics</a></li><li><a href="index.html#arts">Arts</a></li><li><a href="index.html#about">Alumni</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="index.html#calendar">Calendar</a></li><li><a href="index.html#student-life/athletics">Athletics</a></li><li><a href="index.html#student-life/arts">Arts</a></li><li><a href="index.html#about">Alumni</a></li></ul></div>
       <div><h4>Visit</h4><ul><li>1200 Cedar Ridge Drive<br>Ashford, VT 05001</li><li><a href="tel:+18025550147">(802) 555-0147</a></li><li><a href="mailto:hello@greenschool.edu">hello@greenschool.edu</a></li></ul></div>
     </div>
     <div class="foot-bottom">
@@ -402,7 +421,7 @@ window.GS_CONFIG = {
     if (/Failed to fetch|NetworkError|Load failed|fetch failed/i.test(m)) {
       return "Could not reach the database. Check the Supabase URL and anon key in the site config, and your connection.";
     }
-    if (/Invalid login credentials/i.test(m)) return "Wrong email or password.";
+    if (/Invalid login credentials/i.test(m)) return "Wrong ID or password.";
     if (/already registered|already been registered/i.test(m)) return "This email already has an account. Sign in instead.";
     return m;
   }
@@ -476,48 +495,107 @@ window.GS_CONFIG = {
     });
   });
 
-  /* ---------- sign up ---------- */
+  /* ---------- sign-up form: grade only for students ---------- */
   qsa('[data-gs-form="signup"]').forEach(function (form) {
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
       var st = qs("[data-gs-status]", form);
       if (blocked(st)) return;
       var btn = qs('button[type="submit"]', form);
-      busy(btn, true, "Creating account…");
       var f = new FormData(form);
-      client.auth.signUp({
-        email: String(f.get("email") || "").trim(),
-        password: String(f.get("password") || ""),
-        options: { data: { full_name: String(f.get("full_name") || "").trim() } }
-      }).then(function (res) {
+      var role = String(f.get("role") || "student");
+      var pass = String(f.get("password") || "");
+      if (pass.length < 6) { say(st, "The password needs at least 6 characters.", "warn"); return; }
+
+      var payload = {
+        full_name: String(f.get("full_name") || "").trim(),
+        role: role,
+        date_of_birth: String(f.get("date_of_birth") || "") || null,
+        grade: role === "student" ? (String(f.get("grade") || "") || null) : null
+      };
+
+      busy(btn, true, "Getting your ID…");
+      var idRes = await client.rpc("next_school_id", { p_role: role });
+      if (idRes.error || !idRes.data) {
         busy(btn, false);
-        if (res.error) {
-          say(st, "Could not create the account: " + errText(res.error), "warn");
+        say(st, "Could not create an ID: " + errText(idRes.error), "warn");
+        return;
+      }
+      var schoolId = idRes.data;
+      payload.student_no = schoolId;
+
+      /* does this project still ask for an email confirmation? */
+      var settings = null;
+      try {
+        var sr = await fetch(cfg.url.replace(/\/+$/, "") + "/auth/v1/settings", { headers: { apikey: cfg.anonKey } });
+        if (sr.ok) settings = await sr.json();
+      } catch (err) { settings = null; }
+
+      if (settings && settings.mailer_autoconfirm === false) {
+        busy(btn, true, "Creating your account…");
+        var fnRes = await client.functions.invoke("student-signup", {
+          body: {
+            full_name: payload.full_name,
+            role: role,
+            date_of_birth: payload.date_of_birth,
+            grade: payload.grade,
+            password: pass
+          }
+        });
+        var fnData = fnRes.data || {};
+        if (fnRes.error || fnData.error) {
+          busy(btn, false);
+          say(st, "This project still asks for email confirmation, and ID accounts have no email. " +
+            ((fnData && fnData.error) ? fnData.error : "The student-signup function is not deployed yet.") +
+            " Ask the admin to switch off Confirm email (Authentication → Sign In / Providers → Email), or deploy the student-signup function.", "warn");
           return;
         }
-        if (res.data && res.data.session) {
-          say(st, "Account created. You are signed in.", "ok");
-          form.reset();
-          refresh();
-        } else {
-          say(st, "Account created. Check your email and confirm the address, then sign in. (You can also turn off “Confirm email” in Supabase → Authentication → Providers → Email.)", "ok");
-          form.reset();
+        var sid = fnData.school_id || schoolId;
+        var login = await client.auth.signInWithPassword({ email: sid + "@greenschool.edu", password: pass });
+        busy(btn, false);
+        if (login.error) {
+          say(st, "Your ID is " + sid + " but signing in failed: " + errText(login.error), "warn");
+          return;
         }
+        refresh();
+        revealId(form, sid, role);
+        return;
+      }
+
+      busy(btn, true, "Creating your account…");
+      var res = await client.auth.signUp({
+        email: schoolId + "@greenschool.edu",
+        password: pass,
+        options: { data: payload }
       });
+      busy(btn, false);
+      if (res.error) {
+        say(st, "Could not create the account: " + errText(res.error) + " Your ID " + schoolId + " is kept for you — press Create account again.", "warn");
+        return;
+      }
+      if (res.data && res.data.session) {
+        refresh();
+        revealId(form, schoolId, role);
+      } else {
+        say(st, "Your ID is " + schoolId + ", but this project still asks for an email confirmation, which an ID account cannot do. Ask the admin to switch off Confirm email, then sign in with the ID.", "warn");
+      }
     });
   });
 
-  /* ---------- sign in ---------- */
+  /* ---------- sign in (ID or email) ---------- */
   qsa('[data-gs-form="signin"]').forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var st = qs("[data-gs-status]", form);
       if (blocked(st)) return;
       var btn = qs('button[type="submit"]', form);
-      busy(btn, true, "Signing in…");
       var f = new FormData(form);
+      var raw = String(f.get("email") || "").trim();
+      if (!raw) { say(st, "Type your school ID or your email.", "warn"); return; }
+      var email = /^\d{4,7}$/.test(raw) ? raw + "@greenschool.edu" : raw;
+      busy(btn, true, "Signing in…");
       client.auth.signInWithPassword({
-        email: String(f.get("email") || "").trim(),
+        email: email,
         password: String(f.get("password") || "")
       }).then(function (res) {
         busy(btn, false);
@@ -658,6 +736,8 @@ window.GS_CONFIG = {
       g.innerHTML = "<h2>Not connected</h2><p>The site is not connected to a Supabase project yet. Add the project URL and anon key in <code>the site config</code>.</p>";
     } else if (kind === "signed-out") {
       g.innerHTML = "<h2>Sign in first</h2><p>You need an account to open a portal.</p><p><a class=\"btn btn-primary\" href=\"account.html\">Sign in or create an account</a></p>";
+    } else if (kind === "pending-teacher") {
+      g.innerHTML = "<h2>Waiting for approval</h2><p>Your teacher account is created. An admin has to approve it before you can post anything. Try again later.</p><p><a class=\"btn btn-ghost\" href=\"account.html\">Back to your account</a></p>";
     } else if (kind === "wrong-role") {
       g.innerHTML = "<h2>No access</h2><p>This page is for <strong>" + esc(PORTAL) + "</strong> accounts. You are signed in as <strong>" + esc((S.me && S.me.role) || "parent") + "</strong>.</p><p><a class=\"btn btn-ghost\" href=\"account.html\">Back to your account</a></p>";
     } else {
@@ -685,13 +765,15 @@ window.GS_CONFIG = {
     S.user = (s.data && s.data.session) ? s.data.session.user : null;
     if (!S.user) { gate("signed-out"); return; }
 
-    var r = await client.from("profiles").select("id,email,full_name,role").eq("id", S.user.id).single();
+    var r = await client.from("profiles").select("id,email,full_name,role,status,grade,date_of_birth").eq("id", S.user.id).single();
     S.me = r.data || { id: S.user.id, email: S.user.email, role: "parent" };
 
     if (PORTAL && S.me.role !== PORTAL && S.me.role !== "admin") { gate("wrong-role"); return; }
+    if (PORTAL === "teacher" && S.me.role === "teacher" && S.me.status === "pending") { gate("pending-teacher"); return; }
 
     $("#portal").hidden = false;
-    $("#who").textContent = (S.me.email || S.user.email || "") + " · " + S.me.role;
+    $("#who").textContent = (S.me.email || S.user.email || "") + " · " + S.me.role +
+      (S.me.student_no ? " · Student ID " + S.me.student_no : "");
     $("#out").addEventListener("click", async function (e) {
       e.preventDefault();
       await client.auth.signOut();
@@ -706,7 +788,7 @@ window.GS_CONFIG = {
   /* ----------------------------------------------------------------- admin */
   async function loadAdmin() {
     var res = await Promise.all([
-      client.from("profiles").select("id,email,full_name,role,created_at").order("created_at", { ascending: false }),
+      client.from("profiles").select("id,email,full_name,role,status,grade,date_of_birth,created_at").order("created_at", { ascending: false }),
       client.from("applications").select("*").order("created_at", { ascending: false }),
       client.from("contact_messages").select("*").order("created_at", { ascending: false }),
       client.from("classes").select("*").order("created_at", { ascending: false }),
@@ -724,19 +806,23 @@ window.GS_CONFIG = {
 
     /* users */
     $("#users-body").innerHTML = profiles.map(function (p) {
-      return "<tr><td>" + esc(p.full_name || "—") + "</td><td>" + esc(p.email || "") + "</td>" +
+      var hay = [p.full_name, p.email, p.student_no].filter(Boolean).join(" ").toLowerCase();
+      return '<tr data-search="' + esc(hay) + '"><td>' + esc(p.full_name || "—") + "</td>" +
+        "<td>" + (p.student_no ? "<strong>" + esc(p.student_no) + "</strong>" : '<span class="muted">—</span>') + "</td>" +
+        "<td>" + (p.email && !/@greenschool\.edu$/i.test(p.email) ? esc(p.email) : '<span class="muted">—</span>') + "</td>" +
         '<td><select data-role-for="' + esc(p.id) + '">' +
         ["admin", "teacher", "student", "parent"].map(function (r) {
           return '<option value="' + r + '"' + (p.role === r ? " selected" : "") + ">" + r + "</option>";
-        }).join("") + "</select></td><td>" + when(p.created_at) + "</td></tr>";
-    }).join("") || '<tr><td colspan="4" class="muted">No accounts yet.</td></tr>';
+        }).join("") + "</select>" + (p.status === "pending" ? ' <span class="badge due">pending</span>' : "") +
+        "</td><td>" + when(p.created_at) + "</td></tr>";
+    }).join("") || '<tr><td colspan="5" class="muted">No accounts yet.</td></tr>';
 
     /* classes */
     $("#classes-body").innerHTML = S.classes.map(function (c) {
       var n = S.enrollments.filter(function (e) { return e.class_id === c.id; }).length;
-      return "<tr><td><strong>" + esc(c.name) + "</strong></td><td>" + esc(c.subject || "—") + "</td><td>" +
+      return "<tr><td><strong>" + esc(c.name) + "</strong></td><td>" + (c.grade ? "Grade " + esc(c.grade) : "—") + "</td><td>" + esc(c.subject || "—") + "</td><td>" +
         esc(c.teacher_id ? nameOf(c.teacher_id) : "unassigned") + "</td><td>" + plural(n, "student") + "</td></tr>";
-    }).join("") || '<tr><td colspan="4" class="muted">No classes yet.</td></tr>';
+    }).join("") || '<tr><td colspan="5" class="muted">No classes yet.</td></tr>';
 
     /* selects */
     var teachers = profiles.filter(function (p) { return p.role === "teacher" || p.role === "admin"; });
@@ -750,7 +836,8 @@ window.GS_CONFIG = {
 
     var students = profiles.filter(function (p) { return p.role === "student"; });
     $("#enroll-student").innerHTML = students.map(function (p) {
-      return '<option value="' + esc(p.id) + '">' + esc(p.full_name || p.email) + " (" + esc(p.email) + ")</option>";
+      return '<option value="' + esc(p.id) + '">' + esc(p.full_name || "—") +
+        (p.student_no ? " · " + esc(p.student_no) : "") + "</option>";
     }).join("") || '<option value="">No student accounts yet</option>';
 
     /* applications */
@@ -765,7 +852,39 @@ window.GS_CONFIG = {
         '</td><td class="mini">' + esc((m.message || "").slice(0, 120)) + "</td><td>" + when(m.created_at) + "</td></tr>";
     }).join("") || '<tr><td colspan="5" class="muted">No messages yet.</td></tr>';
 
+    var pending = profiles.filter(function (p) { return p.role === "teacher" && p.status === "pending"; });
+    $("#pending-body").innerHTML = pending.length ? pending.map(function (p) {
+      return "<tr><td>" + esc(p.full_name || "—") + "</td><td>" +
+        (p.student_no ? "<strong>" + esc(p.student_no) + "</strong>" : "—") + "</td><td>" + when(p.created_at) + "</td>" +
+        '<td><button class="btn btn-primary" data-approve="' + esc(p.id) + '">Approve</button></td></tr>';
+    }).join("") : '<tr><td colspan="4" class="muted">No teachers waiting.</td></tr>';
+
     /* handlers */
+    var userSearch = $("#user-search");
+    if (userSearch) {
+      userSearch.addEventListener("input", function () {
+        var q = this.value.trim().toLowerCase();
+        $$("#users-body tr").forEach(function (tr) {
+          tr.hidden = !!q && (tr.getAttribute("data-search") || "").indexOf(q) === -1;
+        });
+      });
+    }
+
+    $("#pending-body").addEventListener("click", async function (e) {
+      var b = e.target.closest("[data-approve]");
+      if (!b) return;
+      b.disabled = true;
+      b.textContent = "Approving…";
+      var ap = await client.rpc("approve_teacher", { p_user: b.getAttribute("data-approve") });
+      if (ap.error) {
+        alert("Could not approve: " + ap.error.message);
+        b.disabled = false;
+        b.textContent = "Approve";
+        return;
+      }
+      loadAdmin();
+    });
+
     $("#users-body").addEventListener("change", async function (e) {
       var sel = e.target.closest("[data-role-for]");
       if (!sel) return;
@@ -774,7 +893,7 @@ window.GS_CONFIG = {
       loadAdmin();
     });
 
-    $("#create-user").addEventListener("submit", async function (e) {
+    if ($("#create-user")) $("#create-user").addEventListener("submit", async function (e) {
       e.preventDefault();
       var f = new FormData(this), st = $("#cu-status"), btn = this.querySelector('button[type="submit"]');
       btn.disabled = true;
@@ -803,6 +922,7 @@ window.GS_CONFIG = {
       var res4 = await client.from("classes").insert({
         name: String(f.get("name") || "").trim(),
         subject: String(f.get("subject") || "").trim() || null,
+        grade: f.get("grade") ? Number(f.get("grade")) : null,
         teacher_id: f.get("teacher_id") || null
       });
       if (res4.error) { say(st, "Could not create the class: " + res4.error.message, "warn"); return; }
@@ -829,8 +949,11 @@ window.GS_CONFIG = {
     S.classes = rows(cRes);
     var ids = S.classes.map(function (c) { return c.id; });
 
-    var pRes = await client.from("profiles").select("id,email,full_name,role");
+    var pRes = await client.from("profiles").select("id,email,full_name,role,student_no,grade");
     rows(pRes).forEach(function (p) { S.profiles[p.id] = p; });
+
+    var enRes = ids.length ? await client.from("enrollments").select("*").in("class_id", ids) : { data: [] };
+    S.enrollments = rows(enRes);
 
     var aRes = ids.length ? await client.from("assignments").select("*").in("class_id", ids) : { data: [] };
     S.assignments = rows(aRes);
@@ -864,6 +987,18 @@ window.GS_CONFIG = {
         " · " + plural(S.quizzes.filter(function (q) { return q.class_id === c.id; }).length, "quiz") +
         " · " + plural(n, "submission") + "</p></div>";
     }).join("") || '<div class="portal-card"><p class="muted">No classes yet. An admin assigns classes to you.</p></div>';
+
+    $("#t-roster").innerHTML = S.classes.length ? S.classes.map(function (c) {
+      var studs = S.enrollments.filter(function (e) { return e.class_id === c.id; });
+      var body = studs.length ? studs.map(function (e) {
+        var st = S.profiles[e.student_id] || {};
+        return "<tr><td>" + esc(st.full_name || "—") + "</td><td><strong>" + esc(st.student_no || "—") + "</strong></td>" +
+          '<td class="mini">' + (st.email && !/@greenschool\.edu$/i.test(st.email) ? esc(st.email) : "—") + "</td><td>" + (st.grade ? "Grade " + esc(st.grade) : "—") + "</td></tr>";
+      }).join("") : '<tr><td colspan="4" class="muted">No students in this class yet.</td></tr>';
+      return '<div class="portal-card" style="margin-bottom:18px"><h3>' + esc(c.name) + '</h3><div class="sub">' +
+        esc(c.subject || "") + " · " + plural(studs.length, "student") + "</div>" +
+        '<table class="mini"><tr><th>Student</th><th>Student ID</th><th>Email</th><th>Grade</th></tr>' + body + "</table></div>";
+    }).join("") : '<div class="portal-card"><p class="muted">No classes yet. An admin gives you a class.</p></div>';
 
     $("#a-class").innerHTML = S.classes.map(function (c) {
       return '<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>";
@@ -1139,6 +1274,11 @@ window.GS_CONFIG = {
     S.lessons = rows(lRes);
     var fRes = wIds.length ? await client.from("week_files").select("*").in("week_id", wIds) : { data: [] };
     S.weekFiles = rows(fRes);
+
+    if ($("#s-id")) {
+      $("#s-id").innerHTML = '<span class="badge ok">Student ID ' + esc(S.me.student_no || "—") + "</span>" +
+        (S.me.grade ? ' <span class="mini muted">Grade ' + esc(S.me.grade) + "</span>" : "");
+    }
 
     $("#s-classes").innerHTML = S.classes.map(function (c) {
       return '<div class="portal-card"><h3>' + esc(c.name) + '</h3><div class="sub">' + esc(c.subject || "") +
