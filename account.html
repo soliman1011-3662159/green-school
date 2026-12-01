@@ -329,7 +329,7 @@ a.card h3:after{content:" →";color:var(--moss);font-size:.9em}
           <div class="field"><label for="aname">Full name</label><input id="aname" name="full_name" autocomplete="name" required></div>
           <div class="field"><label for="spass">Password</label><input id="spass" name="password" type="password" autocomplete="new-password" minlength="6" required></div>
           <div class="field"><label for="sdob">Date of birth</label><input id="sdob" name="date_of_birth" type="date" required></div>
-          <div class="field" data-grade-wrap><label for="sgrade">Grade</label>
+          <div class="field" data-grade-wrap><label for="sgrade">Grade (students only)</label>
             <select id="sgrade" name="grade" required>
               <option value="">Choose your grade</option>
               <option value="1">Grade 1</option>
@@ -755,6 +755,21 @@ window.GS_CONFIG = {
   window.GS = { configured: configured, library: hasLib, client: client };
 })();
 
+</script>
+<script>
+(function () {
+  var form = document.querySelector('[data-gs-form="signup"]');
+  if (!form) return;
+  var wrap = form.querySelector("[data-grade-wrap]"), sel = form.querySelector("#sgrade");
+  function sync() {
+    var teacher = form.querySelector('input[name="role"]:checked').value === "teacher";
+    wrap.hidden = teacher;
+    sel.required = !teacher;
+    if (teacher) sel.value = "";
+  }
+  form.querySelectorAll('input[name="role"]').forEach(function (r) { r.addEventListener("change", sync); });
+  sync();
+})();
 </script>
 </body>
 </html>
